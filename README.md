@@ -4,7 +4,7 @@ Aplikasi ping sederhana untuk Windows (C# + WinForms). Satu file `PingCepat.exe`
 
 Syarat: Windows 10/11 (.NET Framework 4.x sudah bawaan Windows).
 
-![Deskripsi Gambar]([Screenshot.png](https://github.com/KingSyah/CumaPing/commit/92f7b8052fbff966cdd87a81896b26efad6c660e))   
+!([Screenshot.png](https://github.com/KingSyah/CumaPing/commit/92f7b8052fbff966cdd87a81896b26efad6c660e))   
 
 ## Cara pakai
 
