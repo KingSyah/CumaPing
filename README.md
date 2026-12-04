@@ -11,8 +11,11 @@ Syarat: Windows 10/11 (.NET Framework 4.x sudah bawaan Windows).
 1. Unduh dan ekstrak zip.
 2. Dobel-klik **`build.bat`** untuk membuat `PingCepat.exe` di PC Anda (disarankan).
 3. Jalankan **`PingCepat.exe`**.
-4. Ketik host/IP (contoh `8.8.8.8`), tekan **Enter** untuk menyimpan sebagai favorit dan langsung ping.
-5. Pilih satu atau beberapa favorit, lalu klik **Ping** (atau `F5`). Tiap target punya tabnya sendiri.
+4. jalankan Buat-Shortcut.bat kalo mau nambahin shortcut 
+5. Ketik host/IP (contoh `8.8.8.8`), tekan **Enter** untuk menyimpan sebagai favorit dan langsung ping.
+6. Pilih satu atau beberapa favorit, lalu klik **Ping** (atau `F5`). Tiap target punya tabnya sendiri.
+
+nb: lagi males detail cek aja di list filenya, file .bat kalo perlu aja.udah ada namanya sesuai fungsi. :)
 
 ### Tombol dan layout
 
