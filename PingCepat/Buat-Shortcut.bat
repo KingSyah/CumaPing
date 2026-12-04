@@ -1,4 +1,0 @@
-@echo off
-rem Membuat shortcut "Ping Cepat" di Desktop (ikon diambil dari PingCepat.exe).
-powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "$ws = New-Object -ComObject WScript.Shell; $lnk = $ws.CreateShortcut((Join-Path ([Environment]::GetFolderPath('Desktop')) 'Ping Cepat.lnk')); $lnk.TargetPath = '%~dp0PingCepat.exe'; $lnk.WorkingDirectory = '%~dp0'; $lnk.IconLocation = '%~dp0PingCepat.exe,0'; $lnk.Description = 'Ping Cepat - ping target tersimpan; tombol Widget untuk monitor di system tray'; $lnk.Save(); Write-Host 'Shortcut dibuat di Desktop.'"
-pause
