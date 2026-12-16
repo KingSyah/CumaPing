@@ -2,7 +2,7 @@
 
 A small, portable ping monitor for Windows, with multiple targets, a live latency chart, a system tray widget, and an English / Indonesian interface. Written in C# with Windows Forms.
 
-![ ](https://raw.githubusercontent.com/KingSyah/CumaPing/main/Screenshot.png)    
+![ ](https://github.com/KingSyah/CumaPing/blob/14e1d676a6f72880371b354e2cb52a7d723635ed/Screenshot.png)    
 
 ## Features
 
