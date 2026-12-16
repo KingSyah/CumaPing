@@ -909,7 +909,7 @@ namespace OnlyPing
             int btnH = mini ? 22 : 28;
             int btnTop = mini ? 4 : 8;
             topBar.Height = Ui.S(bh);
-            foreach (Button b in new Button[] { btnFav, btnMode, btnWidget, btnFull, btnHideBar })
+            foreach (Button b in new Button[] { btnFav, btnMode, btnWidget, btnSettings, btnFull, btnHideBar })
             {
                 b.Height = Ui.S(btnH);
                 b.Margin = new Padding(Ui.S(6), Ui.S(btnTop), 0, 0);

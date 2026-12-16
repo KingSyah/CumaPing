@@ -2,6 +2,11 @@
 
 Format: versi terbaru di atas. Tanggal dalam format TTTT-BB-HH.
 
+## [2.0.3] - 2026-12-16
+
+### Diperbaiki
+- Tombol bendera turun di layout Mini.
+
 ## [2.0.2] - 2026-12-16
 
 ### Diubah
