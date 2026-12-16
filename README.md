@@ -1,57 +1,109 @@
-# Ping Cepat
+# OnlyPing
 
-Aplikasi ping sederhana untuk Windows (C# + WinForms). Satu file `PingCepat.exe`, portabel, tanpa instalasi.
-
-Syarat: Windows 10/11 (.NET Framework 4.x sudah bawaan Windows).
+A small, portable ping monitor for Windows, with multiple targets, a live latency chart, a system tray widget, and an English / Indonesian interface. Written in C# with Windows Forms.
 
 ![ ](https://raw.githubusercontent.com/KingSyah/CumaPing/main/Screenshot.png)    
 
-## Cara pakai
+## Features
 
-1. Unduh dan ekstrak zip.
-2. Dobel-klik **`build.bat`** untuk membuat `PingCepat.exe` di PC Anda (disarankan).
-3. Jalankan **`PingCepat.exe`**.
-4. jalankan Buat-Shortcut.bat kalo mau nambahin shortcut 
-5. Ketik host/IP (contoh `8.8.8.8`), tekan **Enter** untuk menyimpan sebagai favorit dan langsung ping.
-6. Pilih satu atau beberapa favorit, lalu klik **Ping** (atau `F5`). Tiap target punya tabnya sendiri.
+- Save favorite targets and ping one or several at once, one tab per target
+- Switch any tab between console output and a live latency chart
+- Statistics per tab: sent, received, loss, min / avg / max
+- Normal and Mini layouts, plus full screen
+- System tray widget in three sizes
+- English and Indonesian (Bahasa Indonesia)
+- Portable: no installer, settings are stored next to the app
 
-nb: lagi males detail cek aja di list filenya, file .bat kalo perlu aja.udah ada namanya sesuai fungsi. :)
+## Requirements
 
-### Tombol dan layout
+Windows 10 or 11 with .NET Framework 4.x (included with Windows).
 
-| Tombol | Fungsi |
+## Getting Started
+
+### Build from source
+
+1. Download or clone this repository.
+2. Double-click `build.bat`. It uses the C# compiler that ships with Windows, so you do not need Visual Studio or the .NET SDK.
+3. Run `app\OnlyPing.exe`.
+
+Optional: run `tools\Buat-Shortcut.bat` to create a desktop shortcut.
+
+## How to Use
+
+### Choose a language
+
+Click the **flag button** in the top bar and pick **English** or **Bahasa Indonesia**. Restart the app when asked. If the tray widget is open, close and reopen it too.
+
+### Ping a host
+
+1. Under **ADD FAVORITE**, type a name (optional) and a host or IP address.
+2. Click **Save** to keep it, or **Ping** to save it and start right away.
+3. To ping saved targets, select them in the list and click **Ping**, or click **All**.
+4. Click **Stop** to stop pinging.
+
+**Packets** sets how many pings are sent per run (default 4). Tick **Repeat** to keep pinging until you stop it, like `ping -t`.
+
+### View the chart
+
+Click the **⌖** icon on a tab, or right-click the tab, to switch between text and chart. The chart shows the last 60 successful replies and needs at least two of them to appear.
+
+### Work with results
+
+Right-click the console to **Copy all**, **Clear**, **Restart ping** or **Stop**. Click **✕** on a tab to close it.
+
+### Use the tray widget
+
+Click **Widget** in the top bar. Right-click the tray icon to change the target, start or stop monitoring, show or hide the panel, or change the widget size.
+
+| Status | Meaning |
 |---|---|
-| **Normal / Mini** | Ganti layout. Mini hanya menampilkan tab dan hasil ping, seperti `ping -t`. |
-| **▴** (layout Mini) atau `F10` | Sembunyikan / tampilkan bar atas. Klik strip tipis di tepi atas untuk memunculkannya lagi. |
-| **Widget** | Monitor kecil di system tray (hijau / kuning / merah sesuai kualitas koneksi). |
-| `F11` atau **▢** | Layar penuh tanpa bar. `Esc` untuk keluar. |
-| Klik kanan di hasil | Salin semua, bersihkan, ulangi ping, hentikan. |
+| **GOOD** | Latency up to 100 ms |
+| **SLOW** | Latency 101–250 ms, or some packet loss |
+| **BAD** | Latency over 250 ms, high packet loss, or a failed ping |
+| **OFFLINE** | Three or more failures in a row |
 
-Pengaturan **Paket** (2/4/8/16) dan **Ulang terus** (satu paket per detik sampai Stop) ada di panel favorit.
+## Keyboard Shortcuts
 
-### Opsi baris perintah
+| Key | Action |
+|---|---|
+| `F5` | Ping the selected favorites |
+| `F10` | Show or hide the top bar (Mini layout) |
+| `F11` | Toggle full screen |
+| `Esc` | Exit full screen |
+| `Enter` (host field) | Save and ping |
+| `Delete` (favorites list) | Remove the selected favorite |
+
+## Command Line Options
 
 ```bat
-PingCepat.exe 1.1.1.1      ping langsung host/IP
-PingCepat.exe --mini       mulai dengan layout mini
-PingCepat.exe --widget     hanya widget tray
+OnlyPing.exe 1.1.1.1            Ping a host right away
+OnlyPing.exe --mini             Start in Mini layout
+OnlyPing.exe --normal           Start in Normal layout
+OnlyPing.exe --start-pings      Ping all favorites on launch
+OnlyPing.exe --fullscreen       Start in full screen
+OnlyPing.exe --widget [host]    Start the tray widget only
+OnlyPing.exe --selftest         Run an automatic test, then close
+OnlyPing.exe --help             Show help
 ```
 
-## Jika muncul error
+## Project Structure
 
-| Masalah | Solusi |
-|---|---|
-| **"Windows cannot access the specified device, path or file"** saat membuka exe | File diblokir. Klik kanan `PingCepat.exe` > Properties > centang **Unblock** > OK. Atau buat exe sendiri dengan `build.bat`. |
-| Exe hilang / dikarantina | Cek Windows Security > Protection history, lalu restore dan izinkan. Atau jalankan `build.bat`. |
-| Diblokir Smart App Control / SmartScreen | Pilih **More info > Run anyway**, atau matikan sementara Smart App Control di Windows Security. |
-| `build.bat` gagal atau ditolak | Klik kanan file zip > Properties > **Unblock**, ekstrak ulang, lalu jalankan `build.bat` lagi. |
-| `csc.exe tidak ditemukan` | Pastikan .NET Framework 4.x terpasang (bawaan Windows 10/11). |
-| Aplikasi tertutup sendiri / tidak terjadi apa-apa | Buka `%TEMP%\pingcepat-error.txt` dan sertakan isinya saat melapor. |
-| **"Permintaan habis waktu"** | Target memblokir ICMP atau jaringan lambat. Coba IP langsung seperti `8.8.8.8`. |
-| Widget tidak muncul | Cek ikon di area tray (mungkin tersembunyi di panah `^`). |
+```
+OnlyPing/
+├── build.bat      Build script
+├── app/           Built executable and settings files
+├── src/           C# source code
+├── assets/        Icon and application manifest
+└── tools/         Unblock, shortcut and self-test scripts
+```
 
-Melaporkan masalah: sertakan versi Windows, pesan error (atau screenshot), dan isi `%TEMP%\pingcepat-error.txt` jika ada.
+## Troubleshooting
 
----
+- **Windows or your antivirus blocks the app.** The executable is not code-signed. Build it yourself, or run `tools\Buka-Blokir-dan-Build.bat` to unblock the files and rebuild.
+- **Requests time out.** The target or your network may block ICMP. Try another host, such as `8.8.8.8`.
+- **The app closes unexpectedly.** Check `%TEMP%\onlyping-error.txt`.
+- **The widget does not appear.** Look for its icon in the hidden area of the system tray.
 
-© 2026 KingSyah
+## Author
+
+© KingSyah. See [CHANGELOG.md](CHANGELOG.md) for version history.
